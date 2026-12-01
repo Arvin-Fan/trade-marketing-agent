@@ -27,6 +27,32 @@ from html.parser import HTMLParser
 
 from .models import ProductContent
 
+DEFAULT_RULES = {
+    "short_description_words": 80,
+    "near_duplicate_ratio": 0.92,
+    "title_short_characters": 10,
+    "description_short_words": 80,
+}
+
+
+def _rules(overrides=None):
+    values = dict(DEFAULT_RULES)
+    for key, value in (overrides or {}).items():
+        if key not in values:
+            continue
+        if type(value) not in (int, float) or value < 0:
+            raise ValueError(f"Rule {key} must be a nonnegative number")
+        values[key] = value
+    if values["near_duplicate_ratio"] > 1:
+        raise ValueError("near_duplicate_ratio must be <= 1")
+    return values
+
+
+def _protected_parameters(raw):
+    """Return a lossless, read-only view of technical fields from the input row."""
+    fields = ("attributes", "technical_parameters", "specifications", "prices")
+    return {key: raw[key] for key in fields if key in raw}
+
 
 class ContentParser(HTMLParser):
     def __init__(self):
@@ -127,17 +153,18 @@ def normalize_product(raw, snapshot):
         price=price, currency=prices.get("currency_code"), source=snapshot["source"],
         fetched_at=snapshot["fetched_at"], page=snapshot["pagination"]["page"], missing_fields=missing)
 
-def audit_products(snapshot):
+def audit_products(snapshot, rules=None):
+    rules = _rules(rules)
     products = [normalize_product(raw, snapshot) for raw in snapshot["data"]]
     audits = []
     for index, product in enumerate(products):
         issues, risks = [], []
         words = len(product.description_text.split())
         # Explicit, configurable-in-code screening thresholds, not SEO ranking rules.
-        if len(product.name) < 10:
-            issues.append("title_short_under_10_characters")
-        if words < 80:
-            issues.append("description_short_under_80_words")
+        if len(product.name) < rules["title_short_characters"]:
+            issues.append("title_short_under_threshold")
+        if words < rules["description_short_words"]:
+            issues.append("description_short_under_threshold")
         if not product.description_text:
             issues.append("description_text_missing_images_may_contain_specs")
         if not product.attributes and not product.specification_rows:
@@ -157,7 +184,7 @@ def audit_products(snapshot):
         near_ids = [p.product_id for n, p in enumerate(products)
                     if n != index and min(len(product.description_text), len(p.description_text)) >= 200
                     and product.description_text != p.description_text
-                    and SequenceMatcher(None, product.description_text.lower(), p.description_text.lower(), autojunk=False).ratio() >= .92]
+                    and SequenceMatcher(None, product.description_text.lower(), p.description_text.lower(), autojunk=False).ratio() >= rules["near_duplicate_ratio"]]
         if duplicate_ids:
             issues.append("exact_duplicate_description")
         if near_ids:
@@ -183,13 +210,20 @@ def audit_products(snapshot):
         audits.append({"product": asdict(product), "description_words": words,
                        "issues": issues, "risks": sorted(set(risks)),
                        "exact_duplicate_ids": duplicate_ids, "near_duplicate_ids": near_ids,
+                       "protected_parameters": _protected_parameters(snapshot["data"][index]),
+                       "parameter_protection": "preserved_from_input; optimization_must_not_overwrite",
                        "image_review": image_review,
                        "landing_status": "content_candidate_pending_frontend_review" if ready else "optimize_or_review_first"})
     categories = Counter(c["name"] for p in products for c in p.categories)
+    issue_counts = Counter(issue for item in audits for issue in item["issues"])
+    risk_counts = Counter(risk for item in audits for risk in item["risks"])
     return {"source": snapshot["source"], "fetched_at": snapshot["fetched_at"],
             "pagination": snapshot["pagination"], "sample_count": len(products),
             "family_counts": dict(Counter(p.family for p in products)),
             "sample_category_counts_nonexclusive": dict(categories),
-            "rules": {"short_description_words": 80, "near_duplicate_ratio": .92,
-                      "title_short_characters": 10, "image_pixels_inspected": False},
+            "summary": {"products_with_issues": sum(bool(item["issues"]) for item in audits),
+                        "products_with_risks": sum(bool(item["risks"]) for item in audits),
+                        "issue_counts": dict(issue_counts), "risk_counts": dict(risk_counts)},
+            "rules": {**rules, "short_description_words": rules["short_description_words"],
+                      "image_pixels_inspected": False},
             "products": audits}

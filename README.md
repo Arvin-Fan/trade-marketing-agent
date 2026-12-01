@@ -12,6 +12,7 @@ Trade Marketing Agent helps teams audit public product data and local analytics 
 - Meta read-only client validation and local, non-publishable campaign drafts.
 - WordPress public GET connector with allowlisted paths, bounded pages, caching, retries and checkpoint safety.
 - JSON output, local HTML dashboard and synthetic fixtures that run without API keys.
+- Batch CSV/JSON product audits with configurable rule thresholds and protected technical-parameter evidence.
 
 ## Architecture
 
@@ -50,6 +51,12 @@ Audit your own product snapshot using the same schema as `examples/products.json
 
 ```bash
 trade-marketing-agent audit --input path/to/products.json --output reports/products.json
+```
+
+Run a batch CSV audit with rule overrides:
+
+```bash
+trade-marketing-agent audit --input examples/products.csv --rules examples/rules.json --output reports/batch-audit.json
 ```
 
 Audit a local HTML page without network access:
@@ -100,7 +107,7 @@ The CI workflow runs package installation, linting, tests and the synthetic demo
 
 ## Scope and limitations
 
-These are review heuristics, not search-engine rules. They do not guarantee indexing, rankings, conversions or AI citations. Product facts are never invented by the audit engine. Image checks inspect metadata only and do not prove that pixels match the product. Full-site crawling, CRM attribution, automatic content publication and automatic ad execution are outside the current release.
+These are review heuristics, not search-engine rules. They do not guarantee indexing, rankings, conversions or AI citations. Product facts are never invented by the audit engine. Image checks inspect metadata only and do not prove that pixels match the product. Full-site crawling, CRM attribution, automatic content publication and automatic ad execution are outside the current release. Batch audits preserve technical input fields as evidence; they do not rewrite source data.
 
 See [ROADMAP.md](ROADMAP.md) for planned work, [SECURITY.md](SECURITY.md) for security reporting and [CONTRIBUTING.md](CONTRIBUTING.md) for development guidance.
 

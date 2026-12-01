@@ -1,0 +1,3 @@
+id,name,permalink,type,description,short_description,price,currency_code,categories_json,attributes_json,images_json
+1001,Example Carbon Propeller 18x6,https://example.com/product/example-propeller,simple,"A synthetic product description for a B2B UAV propeller with quotation guidance and purchase quantity information.",Synthetic example product.,12500,USD,"[{""id"":10,""name"":""Propellers"",""slug"":""propellers""}]","[{""name"":""Diameter"",""terms"": [{""name"":""18 in""}]}]","[{""id"":1,""src"":""https://example.com/example.jpg"",""name"":""Example propeller"",""alt"":""Example carbon propeller""}]"
+1002,Example Motor,,,,,,,"[{""id"":11,""name"":""Motors"",""slug"":""motors""}]",[],[]
