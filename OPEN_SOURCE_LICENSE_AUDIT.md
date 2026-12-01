@@ -1,8 +1,8 @@
 # Open-Source License and Intellectual-Property Audit
 
-Audit date: 2026-12-01  
-Repository: `Arvin-Fan/trade-marketing-agent`  
-Reviewed commit: `5d2110ae91108c22969f7d5c2f05b931edcad45f`  
+Audit date: 2026-12-01
+Repository: `Arvin-Fan/trade-marketing-agent`
+Reviewed commit: `5d2110ae91108c22969f7d5c2f05b931edcad45f`
 Reviewed tag: `v0.1.0`
 
 ## Executive conclusion
