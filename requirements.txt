@@ -1,0 +1,2 @@
+# WordPress/core modules use the standard library.
+# Optional GA4 runtime dependencies: requirements-ga4.txt; resolved versions: requirements-ga4.lock.

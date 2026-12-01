@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68,<81"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trade-marketing-agent"
+version = "0.1.0"
+description = "Offline-first analysis tools for B2B trade marketing data"
+requires-python = ">=3.11"
+dependencies = ["requests>=2.31,<3"]
+
+[project.optional-dependencies]
+ga4 = ["google-auth==2.62.0", "google-auth-oauthlib==1.5.0", "requests==2.34.2"]
+dev = ["ruff>=0.8,<1", "pip-audit>=2.7,<3"]
+
+[project.scripts]
+trade-marketing-agent = "trade_marketing_agent.cli:main"
+trade-marketing = "trade_marketing_agent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,32 @@
+{
+  "source": "synthetic://examples/products.json",
+  "fetched_at": "2026-11-30T00:00:00+00:00",
+  "status": 200,
+  "pagination": {"page": 1, "per_page": 20, "total": "2", "total_pages": "1"},
+  "data": [
+    {
+      "id": 1001,
+      "name": "Example Carbon Propeller 18x6",
+      "permalink": "https://example.com/product/example-propeller",
+      "type": "simple",
+      "description": "A synthetic product description for a B2B UAV propeller. It includes quotation guidance and purchase quantity information for demonstration purposes only.",
+      "short_description": "Synthetic example product.",
+      "prices": {"price": "12500", "currency_code": "USD", "currency_minor_unit": 2},
+      "categories": [{"id": 10, "name": "Propellers", "slug": "propellers"}],
+      "attributes": [{"name": "Diameter", "terms": [{"name": "18 in"}]}],
+      "images": [{"id": 1, "src": "https://example.com/example.jpg", "name": "Example propeller", "alt": "Example carbon propeller"}]
+    },
+    {
+      "id": 1002,
+      "name": "Example Motor",
+      "permalink": "https://example.com/product/example-motor",
+      "type": "simple",
+      "description": "",
+      "short_description": "",
+      "prices": {},
+      "categories": [{"id": 11, "name": "Motors", "slug": "motors"}],
+      "attributes": [],
+      "images": []
+    }
+  ]
+}
