@@ -9,7 +9,8 @@ Trade Marketing Agent v0.1.0 is the first prepared open-source release of an off
 - Read-only connector scaffolding for WordPress, GA4 and Meta.
 - Local JSON, Markdown and HTML reporting helpers.
 - Synthetic examples that run without API keys.
-- 32 offline tests, Ruff linting and declared-dependency auditing in GitHub Actions.
+- 33 offline tests, Ruff linting and declared-dependency auditing in GitHub Actions.
+- Open-source license audit and third-party dependency notices.
 
 ## Safety boundary
 
