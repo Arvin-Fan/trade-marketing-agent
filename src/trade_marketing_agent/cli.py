@@ -10,6 +10,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from .analysis import audit_products
+from .batch import load_snapshot
 from .connectors import GA4Connector, MetaMarketingConnector, WordPressConnector
 from .logging_setup import log_event
 from .seo_audit import audit_html
@@ -36,16 +37,17 @@ def _fixture_path() -> Path:
     raise FileNotFoundError("examples/products.json was not found. Run this command from the project checkout.")
 
 
-def _audit(input_path: Path, output_path: Path) -> int:
+def _audit(input_path: Path, output_path: Path, rules_path: Path | None = None) -> int:
     try:
-        snapshot = json.loads(input_path.read_text(encoding="utf-8"))
-        result = audit_products(snapshot)
+        snapshot = load_snapshot(input_path)
+        rules = json.loads(rules_path.read_text(encoding="utf-8")) if rules_path else None
+        result = audit_products(snapshot, rules=rules)
     except (OSError, json.JSONDecodeError, KeyError, TypeError, ValueError) as error:
         print(f"error: could not audit {input_path}: {error}", file=sys.stderr)
         return 2
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps({"sample_count": result["sample_count"], "output": str(output_path)}, ensure_ascii=False))
+    print(json.dumps({"sample_count": result["sample_count"], "products_with_issues": result["summary"]["products_with_issues"], "output": str(output_path)}, ensure_ascii=False))
     return 0
 
 
@@ -69,6 +71,7 @@ def build_parser() -> argparse.ArgumentParser:
     audit = subparsers.add_parser("audit", help="Audit a local product snapshot")
     audit.add_argument("--input", type=Path, required=True, help="JSON snapshot with source, pagination and data fields")
     audit.add_argument("--output", type=Path, default=Path("reports/product-audit.json"))
+    audit.add_argument("--rules", type=Path, help="Optional JSON rule overrides")
     seo = subparsers.add_parser("seo", help="Audit a local HTML page for SEO and citation-readiness signals")
     seo.add_argument("--input", type=Path, required=True)
     seo.add_argument("--url", dest="page_url")
@@ -83,7 +86,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.command == "demo":
         return _audit(_fixture_path(), Path("reports/example-product-audit.json"))
     if args.command == "audit":
-        return _audit(args.input, args.output)
+        return _audit(args.input, args.output, args.rules)
     if args.command == "seo":
         return _seo(args.input, args.output, args.page_url)
     raise AssertionError(f"Unhandled command: {args.command}")

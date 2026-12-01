@@ -9,10 +9,11 @@
 
 ## 0.2
 
-- 统一跨模块 Finding、Evidence 和 Recommendation 数据模型
-- 可配置审查规则和严重程度
-- CSV/JSON 导入命令
-- 更完整的 HTML 报告
+- [x] CSV/JSON 导入命令
+- [x] 可配置审查阈值和批量报告摘要
+- [x] 技术参数保护证据
+- [ ] 统一跨模块 Finding、Evidence 和 Recommendation 数据模型
+- [ ] 更完整的 HTML 报告和本地只读界面
 
 ## 0.3
 
