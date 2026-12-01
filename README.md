@@ -106,4 +106,4 @@ See [ROADMAP.md](ROADMAP.md) for planned work, [SECURITY.md](SECURITY.md) for se
 
 ## License
 
-MIT License. See [LICENSE](LICENSE).
+MIT License. See [LICENSE](LICENSE). Dependency notices are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

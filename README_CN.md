@@ -42,4 +42,4 @@ trade-marketing-agent seo --input examples/page.html --url https://example.com/p
 
 ## 许可证
 
-MIT License，详见 [LICENSE](LICENSE)。
+MIT License，详见 [LICENSE](LICENSE)。第三方依赖说明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
